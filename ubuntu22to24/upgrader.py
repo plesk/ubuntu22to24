@@ -84,6 +84,10 @@ class Ubuntu22to24Upgrader(DistUpgrader):
                 common_actions.UninstallTuxcareEls(),
                 common_actions.UninstallExtension("tuxcare-php"),
                 common_actions.ProhibitLibodbcFromMicrosoftRepository(),
+                # Ubuntu 24.04 enforces the php-fpm profile of apparmor-profiles without a rule for the
+                # systemd socket, so php8.3-fpm times out on start in the middle of the dist-upgrade
+                # (https://bugs.launchpad.net/bugs/2061113)
+                common_actions.AllowPhpFpmSystemdNotifyInAppArmor(),
                 common_actions.AddUpgradeSystemdService(
                     os.path.abspath(upgrader_bin_path),
                     options,
