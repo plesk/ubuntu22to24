@@ -190,6 +190,7 @@ class Ubuntu22to24Upgrader(DistUpgrader):
             common_actions.AssertPhpVersionsUsedByCronInList(PHP_VERSIONS_SUPPORTED_BY_UBUNTU_24),
             common_actions.AssertDpkgNotLocked(),
             common_actions.AssertNotInContainer(),
+            common_actions.AssertUsrIsMerged(),
             common_actions.AssertPleskComponents(not_installed=["mailman"]),
             common_actions.AssertMinFreeDiskSpace(
                 {
