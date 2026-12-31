@@ -72,6 +72,7 @@ class Ubuntu22to24Upgrader(DistUpgrader):
         phase: Phase
     ) -> typing.Dict[str, typing.List[action.ActiveAction]]:
         new_os = str(self._distro_to)
+        distupgrade_packages_path = os.path.join(options.state_dir, "dist-upgrader-distupgrade-extra-packages.list")
         return {
             "Prepare": [
                 common_actions.HandleConversionStatus(
@@ -105,6 +106,7 @@ class Ubuntu22to24Upgrader(DistUpgrader):
                     os.path.join(options.state_dir, "dist-upgrader-libhashkit.list"),
                     "libhashkit-dev package reinstallation",
                 ),
+                common_actions.AddSystemdResolvedToDistupgradePackages(distupgrade_packages_path),
             ],
             "Preupgrade packages": [
                 common_actions.RepairPleskInstallation(),  # Executed at the finish phase only
@@ -142,7 +144,7 @@ class Ubuntu22to24Upgrader(DistUpgrader):
                 common_actions.SwitchPleskRepositories(to_os_version="24.04"),
             ],
             "Dist-upgrade": [
-                common_actions.DoDistupgrade(),
+                common_actions.DoDistupgrade(distupgrade_packages_path),
                 custom_actions.SystemdReexec(),
             ],
             "Update Plesk": [
